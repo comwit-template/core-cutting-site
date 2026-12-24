@@ -17,7 +17,7 @@ importers:
       '@comwit/ui':
         specifier: 0.12.2
         version: 0.12.2(6d81ffff785281af65cdd7777febfbd1)
-      '@fontsource/orbit':
+      '@fontsource-variable/jost':
         specifier: ^5.3.1
         version: 5.3.1
       '@gsap/react':
@@ -953,8 +953,8 @@ packages:
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
 
-  '@fontsource/orbit@5.3.1':
-    resolution: {integrity: sha512-v1qcM8VTi73BlGsFpQfTAdQ8cNKNYivxODWChpiWFkM1NfpOcrJLn37EJQ3BYVt6vI4ao9Feqr7ffPcSlJOoXA==}
+  '@fontsource-variable/jost@5.3.1':
+    resolution: {integrity: sha512-G0jKj36J7k8vSCp+akdgGceSJBe8bRifYdB620zScwvh9YU1hdlFa3CSRVQ8LmMhdsCy+MRZWB3X8eyf+wvCaw==}
 
   '@gsap/react@2.1.2':
     resolution: {integrity: sha512-JqliybO1837UcgH2hVOM4VO+38APk3ECNrsuSM4MuXp+rbf+/2IG2K1YJiqfTcXQHH7XlA0m3ykniFYstfq0Iw==}
@@ -4963,7 +4963,7 @@ snapshots:
 
   '@floating-ui/utils@0.2.11': {}
 
-  '@fontsource/orbit@5.3.1': {}
+  '@fontsource-variable/jost@5.3.1': {}
 
   '@gsap/react@2.1.2(gsap@3.15.0)(react@19.2.4)':
     dependencies:

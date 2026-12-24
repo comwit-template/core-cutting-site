@@ -41,7 +41,7 @@ export function ContactSent({ sent, onReset }: { sent: SentInquiry; onReset(): v
           사진 {sent.failedPhotos}장은 올리지 못했어요. 통화할 때 알려 주세요.
         </p>
       ) : null}
-      <dl className="mt-9 border-t-[1.5px] border-ink text-[18px]">
+      <dl className="mt-9 border-t border-ink text-[18px]">
         {rows.map(([label, value]) => (
           <div key={`${label}-${value}`} className="flex justify-between gap-6 border-b border-ink/15 py-3.5">
             <dt className="shrink-0 text-dust">{label}</dt>

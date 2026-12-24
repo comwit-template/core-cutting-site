@@ -28,7 +28,7 @@ const reference = (id: string, name: string, [width, height]: [number, number], 
 
 export const content: SiteContent = {
   company: {
-    name: '정타코어',
+    name: 'ROUNDCUT',
     phone: '010-0000-0000',
     email: 'hello@example.com',
     owner: '홍길동',
@@ -36,11 +36,16 @@ export const content: SiteContent = {
     address: '경기도 ○○시 ○○로 00',
     area: '서울 · 경기 · 인천',
   },
-  hero: { headline: ['딱 그 자리에', '딱 그 크기로'] },
+  hero: {
+    headline: ['One clean', 'circle'],
+    body: '콘크리트를 뚫고 자릅니다. 딱 그 자리에, 딱 그 크기로.',
+    image: { url: '/site/hero.webp', width: 1536, height: 1024, thumb: '/site/hero-s.webp' },
+    tall: { url: '/site/hero-tall.webp', width: 1024, height: 1536, thumb: '/site/hero-tall-s.webp' },
+  },
   hole: {
     min: 20,
     max: 500,
-    start: { diameter: 380, thickness: 200, count: 1 },
+    start: { diameter: 300, thickness: 200, count: 1 },
     // 철근이 들지 않은 보통 콘크리트의 어림값.
     density: 2300,
     note: '가격은 현장을 보고 정해요.',
@@ -64,35 +69,35 @@ export const content: SiteContent = {
     {
       title: '코어 천공',
       body: '다이아몬드 날이 달린 원통으로 콘크리트를 돌려 깎아 냅니다. 두드리지 않아서 가장자리가 깨지지 않고 원이 반듯하게 나옵니다.',
-      image: photo('work-core'),
+      image: photo('craft-core'),
       shape: 'round',
       diameter: 150,
     },
     {
       title: '배관 구멍',
       body: '에어컨, 하수관, 환기 덕트가 지나갈 구멍을 배관 굵기에 맞춰 뚫습니다. 여러 개를 한 줄로 맞춰 뚫을 때는 먼저 먹줄을 놓습니다.',
-      image: photo('work-pipe'),
+      image: photo('craft-pipe'),
       shape: 'pipes',
       diameter: 130,
     },
     {
       title: '벽체 절단',
       body: '벽에 레일을 붙이고 날을 태워 곧게 자릅니다. 자른 벽은 나를 수 있는 크기로 나눠서 내립니다.',
-      image: photo('work-wall'),
+      image: photo('craft-wall'),
       shape: 'wall',
       diameter: null,
     },
     {
       title: '문·창 개구부',
       body: '문이나 창을 낼 자리를 네모나게 잘라 냅니다. 창틀과 문틀 치수를 알려 주시면 거기에 맞춰 선을 긋습니다.',
-      image: photo('work-door'),
+      image: photo('craft-door'),
       shape: 'door',
       diameter: null,
     },
     {
       title: '바닥 절단',
       body: '배수로나 배관이 지나갈 길을 바닥에 곧게 냅니다. 물을 뿌리며 잘라서 먼지가 덜 날립니다.',
-      image: photo('work-floor'),
+      image: photo('craft-floor'),
       shape: 'floor',
       diameter: null,
     },

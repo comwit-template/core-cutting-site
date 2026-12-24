@@ -103,8 +103,13 @@ export const siteContentSchema = z.object({
     /** 다니는 지역. 첫 화면과 맨 아래에 나온다. */
     area: line(40),
   }),
-  /** 첫 화면의 큰 글씨 두 줄. */
-  hero: z.object({ headline: z.tuple([line(10), line(10)]) }),
+  /** 첫 화면: 큰 글씨 두 줄, 우리말 한 줄, 넓은 화면과 휴대폰의 사진. */
+  hero: z.object({
+    headline: z.tuple([line(14), line(14)]),
+    body: line(60),
+    image: photoSchema,
+    tall: photoSchema,
+  }),
   hole: holeToolSchema,
   services: z
     .array(serviceSchema)

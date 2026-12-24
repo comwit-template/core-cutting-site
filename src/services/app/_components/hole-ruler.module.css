@@ -37,7 +37,7 @@
 .tape span {
   position: absolute;
   top: 24px;
-  font-family: var(--font-draft);
+  font-family: var(--font-round);
   font-size: 15px;
   letter-spacing: -0.04em;
   line-height: 1;
@@ -61,16 +61,16 @@
   height: 62px;
   appearance: none;
   background:
-    radial-gradient(circle at 50% 14px, var(--safety) 7.5px, var(--ink) 8px 11px, transparent 11.6px),
-    linear-gradient(var(--safety), var(--safety)) 50% 24px / 3px 24px no-repeat;
+    radial-gradient(circle at 50% 14px, var(--safety) 8px, var(--paper) 8.6px 11px, transparent 11.6px),
+    linear-gradient(var(--safety), var(--safety)) 50% 24px / 1.5px 24px no-repeat;
 }
 .tape input::-moz-range-thumb {
   width: 40px;
   height: 62px;
   border: 0;
   background:
-    radial-gradient(circle at 50% 14px, var(--safety) 7.5px, var(--ink) 8px 11px, transparent 11.6px),
-    linear-gradient(var(--safety), var(--safety)) 50% 24px / 3px 24px no-repeat;
+    radial-gradient(circle at 50% 14px, var(--safety) 8px, var(--paper) 8.6px 11px, transparent 11.6px),
+    linear-gradient(var(--safety), var(--safety)) 50% 24px / 1.5px 24px no-repeat;
 }
 .tape input:focus-visible {
   outline: 2px solid var(--ink);

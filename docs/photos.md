@@ -4,11 +4,15 @@
 
 ## 현장 사진
 
-파일은 `public/site/{현장}-{before,after}.webp`와 `public/site/work-{일}.webp`(1448×1086)이고, `-s`가 붙은 것은 목록에 쓰는 작은 파일(720×540)입니다. 원본을 `{현장}/{before,after}.png`로 두고 `node scripts/photos.mjs <원본 폴더>`를 실행하면 두 크기가 만들어집니다.
+파일은 `public/site/{현장}-{before,after}.webp`와 `public/site/craft-{일}.webp`, `work-cores.webp`(1448×1086)이고, `-s`가 붙은 것은 목록에 쓰는 작은 파일(720×540)입니다. 원본을 `{현장}/{before,after}.png`로 두고 `node scripts/photos.mjs <원본 폴더>`를 실행하면 두 크기가 만들어집니다.
 
 - 한 곳의 두 장은 한 대화에서 만듭니다. 뒤의 장은 "앞 사진을 고친 것"이라고 말해야 벽과 창이 같은 자리에 남고, 둥근 구멍으로 들여다볼 때 어긋나지 않습니다.
 - 작업한 자리는 사진 가운데에 둡니다. 전후 비교의 구멍이 가운데에서 시작합니다.
 - 읽히는 글자가 없는지, 손과 장비 모양이 자연스러운지 열어 보고 확인합니다.
+
+## 첫 화면
+
+`hero/{hero,hero-tall}.png`를 같은 명령이 조금 밝혀 `public/site/hero.webp`(넓은 화면)와 `hero-tall.webp`(휴대폰)로 만듭니다. 넓은 사진은 왼쪽 절반, 휴대폰 사진은 위쪽 3분의 1이 빈 벽이어야 큰 글씨가 읽힙니다. 원의 자리를 바꾸면 `src/services/app/page/home/home.module.css`의 `--hole`도 고칩니다.
 
 ## 바탕
 
@@ -20,6 +24,38 @@
 
 - 위아래 여백 없이 꽉 차야 합니다. 관리자에 적는 세로 길이가 그림의 높이입니다.
 - 손바닥 190mm, 100mm 배관 114mm(바깥지름), 에어컨 배관 묶음 62mm로 잡은 어림값입니다.
+
+## 첫 화면 (`hero`)
+
+**넓은 화면**
+
+> Quiet high-end architectural editorial photograph for a design magazine, medium-format camera, natural morning daylight, restrained palette of pale warm-grey concrete, soft white and deep neutral shadow, generous empty space, crisp fine texture, calm and precise, true-to-life, no color grading tricks, no haze, NOT dark. No text, letters, numbers, logos or signs anywhere. Landscape 3:2, camera level and straight-on. A tall, minimal empty room of smooth pale exposed concrete. In the RIGHT half of the frame the thick back wall has ONE single perfectly circular opening, drilled cleanly right through it, about half as tall as the image, its center at 70 percent of the width and 44 percent of the height; the bore is about 30 cm thick with smooth cut concrete, and clear light-blue morning sky is visible through it. Strong sunlight enters through the circle and lays one clean bright elongated ellipse of light on the pale polished concrete floor, falling toward the lower left. The entire LEFT half of the wall is plain, evenly lit, empty concrete with no features, so large type can sit on it. Perfect geometry, perfectly round circle. No people, no furniture.
+
+**휴대폰**
+
+> Quiet high-end architectural editorial photograph for a design magazine, medium-format camera, natural morning daylight, restrained palette of pale warm-grey concrete, soft white and deep neutral shadow, generous empty space, crisp fine texture, calm and precise, true-to-life, no color grading tricks, no haze, NOT dark. No text, letters, numbers, logos or signs anywhere. Portrait 2:3, same room, same wall, same light and same circular opening as the previous photo, camera level and straight-on. The single perfectly circular opening is horizontally centered, its center at 56 percent of the height, its diameter about 72 percent of the image width, clear light-blue morning sky through it, thick smooth bore visible. The upper 30 percent of the frame is plain empty evenly lit concrete wall for type. At the bottom the pale concrete floor carries one bright ellipse of sunlight. No people, no furniture.
+
+## 작업 종류 (`craft`)
+
+**코어 천공**
+
+> Quiet high-end architectural editorial photograph for a design magazine, medium-format camera, natural morning daylight, restrained palette of pale warm-grey concrete, soft white and deep neutral shadow, generous empty space, crisp fine texture, calm and precise, true-to-life, no color grading tricks, no haze, NOT dark. No text, letters, numbers, logos or signs anywhere. Square-safe landscape 4:3, subject centered. Extreme precision close-up: the clean steel cylinder of a diamond core bit, about 20 cm wide, just entering a pale concrete wall straight-on in side view, a thin film of clear water glistening on the steel, a perfect circular groove. No hands.
+
+**배관 구멍**
+
+> Quiet high-end architectural editorial photograph for a design magazine, medium-format camera, natural morning daylight, restrained palette of pale warm-grey concrete, soft white and deep neutral shadow, generous empty space, crisp fine texture, calm and precise, true-to-life, no color grading tricks, no haze, NOT dark. No text, letters, numbers, logos or signs anywhere. Landscape 4:3, straight-on view. Three identical perfectly round holes in one precise horizontal row through a pale smooth concrete wall, evenly spaced at one sixth, one half and five sixths of the width, vertically centered, each hole about 22 percent of the width, crisp edges, sliced aggregate softly visible inside, daylight from behind and soft shadows.
+
+**벽체 절단**
+
+> Quiet high-end architectural editorial photograph for a design magazine, medium-format camera, natural morning daylight, restrained palette of pale warm-grey concrete, soft white and deep neutral shadow, generous empty space, crisp fine texture, calm and precise, true-to-life, no color grading tricks, no haze, NOT dark. No text, letters, numbers, logos or signs anywhere. Landscape 4:3. A tall, thick pale concrete wall sliced by ONE perfectly straight, floor-to-ceiling vertical cut about 25 cm wide exactly in the center of the frame; bright daylight pours through the slot and draws a long narrow line of light on the floor toward the camera. Clean sharp cut edges.
+
+**문·창 개구부**
+
+> Quiet high-end architectural editorial photograph for a design magazine, medium-format camera, natural morning daylight, restrained palette of pale warm-grey concrete, soft white and deep neutral shadow, generous empty space, crisp fine texture, calm and precise, true-to-life, no color grading tricks, no haze, NOT dark. No text, letters, numbers, logos or signs anywhere. Landscape 4:3. A pale thick concrete wall with ONE sharp-edged tall rectangular doorway cut out exactly in the center of the frame, reaching the floor, no frame or door; through it a second bright sunlit empty room; a crisp parallelogram of sunlight on the floor.
+
+**바닥 절단**
+
+> Quiet high-end architectural editorial photograph for a design magazine, medium-format camera, natural morning daylight, restrained palette of pale warm-grey concrete, soft white and deep neutral shadow, generous empty space, crisp fine texture, calm and precise, true-to-life, no color grading tricks, no haze, NOT dark. No text, letters, numbers, logos or signs anywhere. Landscape 4:3, low camera. A wide smooth pale concrete floor with ONE perfectly straight narrow sawn channel running horizontally across the whole frame in the lower-middle third, sharp clean edges, raking sunlight revealing its depth; plain pale wall behind.
 
 ## 바탕 (`texture`)
 
@@ -109,27 +145,7 @@
 
 > Edit of the previous photo of this same place: EXACT same camera position, lens, framing, light and perspective so that both photos line up perfectly when overlaid. Every wall edge, ceiling line, floor line, window and fixture stays at the same pixel position and keeps the same material and color. Only this changes: the marked circle is now one perfectly round clean hole about 20 cm in diameter cut through the tiles and the concrete wall behind them, tile edges not chipped, grey concrete with sliced aggregate visible inside the bore, daylight visible through it. Marker gone, worktop clean.
 
-## 작업 종류와 원통 (`work`)
-
-**코어 천공**
-
-> Landscape 4:3 photo. Honest documentary work-record photograph taken on a phone by a small Korean concrete coring and sawing crew: eye-level, handheld but level, slightly wide 26mm lens, deep focus, bright clear natural daylight, clean true-to-life colors, light grey concrete, no cinematic grading, no HDR glow, NOT dark. Ordinary Korean building, not a stylish interior. No readable text, letters, numbers, logos, stickers or watermarks anywhere. The worker is a fictional ordinary Korean adult in a plain charcoal work jacket, plain grey trousers, bright safety-orange helmet without any marking, clear safety goggles, dust mask and grey gloves; face mostly hidden or turned away. Hands and tools anatomically and mechanically correct. Square-safe composition with the subject in the center: a worker guides a professional diamond core drill mounted on a steel stand that is anchored to a bare light-grey concrete wall; the thick steel core barrel (about 20 cm wide) is entering the wall horizontally, a little clean water runs down, water-collection ring attached.
-
-**벽체 절단**
-
-> Landscape 4:3 photo. Honest documentary work-record photograph taken on a phone by a small Korean concrete coring and sawing crew: eye-level, handheld but level, slightly wide 26mm lens, deep focus, bright clear natural daylight, clean true-to-life colors, light grey concrete, no cinematic grading, no HDR glow, NOT dark. Ordinary Korean building, not a stylish interior. No readable text, letters, numbers, logos, stickers or watermarks anywhere. The worker is a fictional ordinary Korean adult in a plain charcoal work jacket, plain grey trousers, bright safety-orange helmet without any marking, clear safety goggles, dust mask and grey gloves; face mostly hidden or turned away. Hands and tools anatomically and mechanically correct. A track-mounted diamond wall saw with a large round blade under a guard cutting a straight vertical line in a light-grey concrete wall; the straight steel rail is bolted on the wall in the center of the frame; the worker stands beside it holding the remote control, seen from the side.
-
-**바닥 절단**
-
-> Landscape 4:3 photo. Honest documentary work-record photograph taken on a phone by a small Korean concrete coring and sawing crew: eye-level, handheld but level, slightly wide 26mm lens, deep focus, bright clear natural daylight, clean true-to-life colors, light grey concrete, no cinematic grading, no HDR glow, NOT dark. Ordinary Korean building, not a stylish interior. No readable text, letters, numbers, logos, stickers or watermarks anywhere. The worker is a fictional ordinary Korean adult in a plain charcoal work jacket, plain grey trousers, bright safety-orange helmet without any marking, clear safety goggles, dust mask and grey gloves; face mostly hidden or turned away. Hands and tools anatomically and mechanically correct. A worker walks behind a push-type diamond floor saw cutting a perfectly straight line in a grey concrete floor, seen from the front three-quarter at low height, thin wet cut line leading to the camera in the center.
-
-**문·창 개구부**
-
-> Landscape 4:3 photo. Honest documentary work-record photograph taken on a phone by a small Korean concrete coring and sawing crew: eye-level, handheld but level, slightly wide 26mm lens, deep focus, bright clear natural daylight, clean true-to-life colors, light grey concrete, no cinematic grading, no HDR glow, NOT dark. Ordinary Korean building, not a stylish interior. No readable text, letters, numbers, logos, stickers or watermarks anywhere. The worker is a fictional ordinary Korean adult in a plain charcoal work jacket, plain grey trousers, bright safety-orange helmet without any marking, clear safety goggles, dust mask and grey gloves; face mostly hidden or turned away. Hands and tools anatomically and mechanically correct. Two workers carefully tilt a large rectangular sawn-out concrete slab away from a fresh doorway opening in a light-grey concrete wall using a chain hoist frame; bright room visible through the opening in the center.
-
-**배관 구멍**
-
-> Landscape 4:3 photo. Honest documentary work-record photograph taken on a phone by a small Korean concrete coring and sawing crew: eye-level, handheld but level, slightly wide 26mm lens, deep focus, bright clear natural daylight, clean true-to-life colors, light grey concrete, no cinematic grading, no HDR glow, NOT dark. Ordinary Korean building, not a stylish interior. No readable text, letters, numbers, logos, stickers or watermarks anywhere. Close, straight-on view of a light-grey concrete wall with three perfectly round drilled holes in a row in the center of the frame; clean light-grey PVC pipes already run through two of the holes, the third is still empty with sliced aggregate visible inside. No people.
+## 잘려 나온 원통 (`work`)
 
 **잘려 나온 원통**
 

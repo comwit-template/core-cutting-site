@@ -12,8 +12,17 @@ for (const [name, width, quality] of [['wall', 1536, 72], ['bore', 800, 76], ['s
   const file = join(source, 'texture', `${name}.png`)
   if (existsSync(file)) await sharp(file).resize(width).webp({ quality }).toFile(`public/site/${name}.webp`)
 }
+// 첫 화면: 넓은 사진(hero)과 휴대폰 사진(hero-tall). 벽이 너무 어둡지 않게 조금 밝힌다.
+for (const name of ['hero', 'hero-tall']) {
+  const file = join(source, 'hero', `${name}.png`)
+  if (!existsSync(file)) continue
+  const photo = sharp(file).modulate({ brightness: 1.1 })
+  const { width, height } = await photo.clone().webp({ quality: 82 }).toFile(`public/site/${name}.webp`)
+  await photo.clone().resize(720).webp({ quality: 74 }).toFile(`public/site/${name}-s.webp`)
+  console.log(name, width, height)
+}
 const places = readdirSync(source, { withFileTypes: true }).filter(
-  (entry) => entry.isDirectory() && !['texture', 'compare'].includes(entry.name),
+  (entry) => entry.isDirectory() && !['texture', 'compare', 'hero'].includes(entry.name),
 )
 for (const { name: place } of places)
   for (const file of readdirSync(join(source, place)).filter((file) => /\.(png|jpe?g|webp)$/.test(file))) {

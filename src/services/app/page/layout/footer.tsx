@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { ArrowUpIcon, PhoneIcon } from '@comwit/ui/icons'
+import { ArrowUpIcon } from '@comwit/ui/icons'
 import { sampleSite } from '@/lib/site-mode'
 import { Brand, useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
@@ -14,17 +14,9 @@ export function Footer() {
       {/* 견적 문의 화면에는 전화번호가 이미 크게 있다. */}
       {pathname === '/contact' ? null : (
         <div className={styles.call}>
-          <div>
-            <h2 className="type-heading">{contact.title}</h2>
-            <a href={`tel:${company.phone}`}>
-              <PhoneIcon />
-              {company.phone}
-            </a>
-            <p className="type-body font-semibold">{contact.body}</p>
-          </div>
-          <div className={styles.sky} aria-hidden="true">
-            <img src="/site/sky.webp" width={1100} height={1100} alt="" loading="lazy" />
-          </div>
+          <h2 className="type-title">{contact.title}</h2>
+          <a href={`tel:${company.phone}`}>{company.phone}</a>
+          <p className="type-body">{contact.body}</p>
         </div>
       )}
       <div className={styles.footer}>

@@ -5,7 +5,7 @@
   grid-template-columns: 1.35fr 1fr;
 }
 .row + .row {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid #1c1f2126;
   margin-top: clamp(40px, 4.4vw, 72px);
   padding-top: clamp(40px, 4.4vw, 72px);
 }

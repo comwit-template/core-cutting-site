@@ -23,6 +23,8 @@ afterEach(() => close())
 
 const sizes = Object.fromEntries(
   [
+    sampleData.content.hero.image,
+    sampleData.content.hero.tall,
     ...sampleData.content.hole.references.map((item) => item.image),
     ...sampleData.content.services.map((service) => service.image),
     sampleData.content.check.image,
@@ -45,14 +47,15 @@ const photos = (): Record<string, ImageAsset> =>
   )
 const local = <T>(value: T): T =>
   JSON.parse(JSON.stringify(value).replaceAll('https://assets.invalid', ''))
-const first = { page: 1, limit: 3 }
+const [first, second] = sampleData.works
+const short = { page: 1, limit: 3 }
 const all = { page: 1, limit: 24 }
 
 it('옮긴 뒤에도 고객 화면이 견본과 같다', async () => {
   expect(await seedSite(photos())).toEqual({ added: sampleData.works.length, siteKept: false })
   expect(local(await site.find())).toEqual(await sampleSiteApi.find())
   // 순서, 쪽 나누기, 상세 주소까지 같아야 한다.
-  expect(local(await work.findAll(first))).toEqual(await sampleWork.findAll(first))
+  expect(local(await work.findAll(short))).toEqual(await sampleWork.findAll(short))
   expect(local(await work.findAll(all))).toEqual(await sampleWork.findAll(all))
   for (const { id } of sampleData.works)
     expect(local(await work.find(id))).toEqual(await sampleWork.find(id))
@@ -62,14 +65,14 @@ it('다시 실행해도 주인이 고치고 지운 것을 그대로 둔다', asy
   await seedSite(photos())
   const content = (await siteRepository.find())!
   await siteRepository.save({ ...content, company: { ...content.company, name: '우리 업체' } })
-  const { id, ...pipes } = (await work.find('pipes'))!
+  const { id, ...pipes } = (await work.find(first.id))!
   await workRepository.update(id, { ...pipes, title: '고친 제목' })
-  await workRepository.remove('door')
+  await workRepository.remove(second.id)
 
   expect(await seedSite(photos())).toEqual({ added: 0, siteKept: true })
   expect((await site.find())!.company.name).toBe('우리 업체')
-  expect((await work.find('pipes'))!.title).toBe('고친 제목')
-  expect(await work.find('door')).toBeNull()
+  expect((await work.find(first.id))!.title).toBe('고친 제목')
+  expect(await work.find(second.id)).toBeNull()
 })
 
 it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () => {
@@ -90,10 +93,10 @@ it('중간에 멈춰도 다시 실행하면 빠진 것만 채운다', async () =
 
 it('숨긴 기록은 고객 화면에 나오지 않는다', async () => {
   await seedSite(photos())
-  const { id, ...pipes } = (await work.find('pipes'))!
+  const { id, ...pipes } = (await work.find(first.id))!
   await workRepository.update(id, { ...pipes, published: false })
-  expect(await work.find('pipes')).toBeNull()
-  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain('pipes')
+  expect(await work.find(first.id)).toBeNull()
+  expect((await work.findAll(all)).items.map((item) => item.id)).not.toContain(first.id)
   expect((await workRepository.findAll({ publishedOnly: false }, all)).total).toBe(
     sampleData.works.length,
   )

@@ -12,7 +12,6 @@ export function HoleStage({
   hole,
   tool,
   reference,
-  intro = false,
   className,
   onDiameter,
 }: {
@@ -20,8 +19,6 @@ export function HoleStage({
   tool: Pick<HoleTool, 'min' | 'max'>
   /** 크기를 짐작하게 옆에 두는 그림. */
   reference?: Reference
-  /** 처음 열릴 때 선을 긋고 한 번 뚫는다. */
-  intro?: boolean
   className?: string
   /** 주면 구멍 가장자리의 손잡이를 끌 수 있다. */
   onDiameter?(diameter: number): void
@@ -53,14 +50,12 @@ export function HoleStage({
           '--sy': view.y,
         } as CSSProperties
       }
-      data-intro={intro}
     >
       <div className={styles.field}>
         <div className={styles.hole}>
           <div ref={bore} className={styles.bore}>
             <div className={styles.far}>
-              <img src="/site/sky.webp" width={1100} height={1100} alt="" draggable="false" fetchPriority="high" />
-              <i className={styles.plug} />
+              <img src="/site/sky.webp" width={1100} height={1100} alt="" draggable="false" />
             </div>
           </div>
           <i className={styles.mark} />

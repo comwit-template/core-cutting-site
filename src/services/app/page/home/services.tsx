@@ -11,7 +11,10 @@ export function Services() {
   const { services } = useContent()
   return (
     <section className={styles.services}>
-      <h2 className="type-title">{siteCopy.nav.services}</h2>
+      <div className={styles.head}>
+        <h2 className="type-hero">{siteCopy.titles.services}</h2>
+        <p className="type-title">{siteCopy.nav.services}</p>
+      </div>
       <ul>
         {services.map(({ title, image, shape }, index) => (
           <li key={title} data-shape={shape}>

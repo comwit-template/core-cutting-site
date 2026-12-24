@@ -4,10 +4,9 @@ import { cva } from 'class-variance-authority'
 export const plateButton = cva('plate', {
   variants: {
     tone: {
-      safety: '[--tone:var(--safety)] text-ink',
       ink: '[--tone:var(--ink)] text-paper',
-      soft: '[--tone:var(--wall)] text-ink',
+      soft: '[--tone:var(--wall-soft)] text-ink',
     },
   },
-  defaultVariants: { tone: 'safety' },
+  defaultVariants: { tone: 'ink' },
 })

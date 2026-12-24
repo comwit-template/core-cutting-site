@@ -18,9 +18,12 @@ export function Works() {
   if (!shown) return null
   return (
     <section className={styles.works}>
+      <div className={styles.head}>
+        <h2 className="type-hero">{siteCopy.titles.works}</h2>
+        <p className="type-title">{siteCopy.nav.works}</p>
+      </div>
       <ComparePhoto key={shown.id} work={shown} />
       <div>
-        <h2 className="type-title">{siteCopy.nav.works}</h2>
         <ul>
           {items.map((item, index) => (
             <li key={item.id}>

@@ -13,7 +13,7 @@ export default function ServicesPage() {
   const { current, isPicked, actions } = useHole()
   return (
     <>
-      <PageTitle>{siteCopy.nav.services}</PageTitle>
+      <PageTitle title={siteCopy.titles.services}>{siteCopy.nav.services}</PageTitle>
       <div className={site.floor}>
         {services.map(({ title, body, image, diameter }, index) => (
           <section key={title} id={`s${index + 1}`} className={styles.row}>

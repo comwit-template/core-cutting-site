@@ -8,6 +8,15 @@ export const siteCopy = {
     works: '현장 기록',
     contact: '견적 문의',
   },
+  /** 큰 영어 제목. 짧고 쉬운 말로 쓰고, 바로 아래에 우리말을 붙인다. */
+  titles: {
+    size: 'Size it',
+    services: 'Services',
+    works: 'Works',
+    check: 'Before we drill',
+    contact: 'Contact',
+  },
+  size: '손바닥 옆에서 크기를 맞춰 보세요',
   /** 현장 사진의 단계. 첫 번째가 전, 마지막이 후로 비교된다. */
   stages: ['작업 전', '작업 후'],
   before: '전',

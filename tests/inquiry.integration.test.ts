@@ -26,7 +26,7 @@ import { work as adminWork } from '@/services/admin/api/work'
 import { sampleData } from '@/lib/sample-site'
 
 const input: InquiryInput = {
-  works: ['코어 천공', '바닥 절단'],
+  works: sampleData.content.services.slice(0, 2).map((service) => service.title),
   holes: [
     { diameter: 150, thickness: 200, count: 4 },
     { diameter: 70, thickness: 200, count: 1 },
@@ -72,7 +72,7 @@ it('문의가 사진과 함께 관리자에 들어오고, 상태를 바꾸고, �
     phone: '010-0000-0000',
     works: input.works,
     holes: input.holes,
-    workLabel: '코어 천공, 바닥 절단',
+    workLabel: input.works.join(', '),
     sizeLabel: 'Ø150 × 4, Ø70 × 1, 폭 30cm, 길이 4m',
     surface: '실내 벽',
     dateLabel: '1월 5일 (화)',
@@ -117,7 +117,7 @@ it('동의가 없거나 고를 수 없는 답이면 받지 않는다', async () 
 })
 
 it('크기를 몰라도 받는다', async () => {
-  await inquiry.create({ ...input, works: ['코어 천공'], holes: [], cut: '', wantedDate: null }, [])
+  await inquiry.create({ ...input, works: input.works.slice(0, 1), holes: [], cut: '', wantedDate: null }, [])
   const [item] = (await adminInquiry.findAll({ status: null }, page)).items
   expect(item).toMatchObject({
     holes: [],

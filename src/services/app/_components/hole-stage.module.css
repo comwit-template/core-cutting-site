@@ -1,9 +1,3 @@
-/* 주황 선을 긋는 만큼 */
-@property --turn {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 360deg;
-}
 /* 벽에 뚫린 구멍. --mm 은 그림 속 1mm 의 길이고, 구멍과 비교 그림이 같은 값을 쓴다. */
 .stage {
   position: relative;
@@ -77,17 +71,10 @@
   height: auto;
   transform: translate(-46%, -50%);
 }
-.plug {
-  position: absolute;
-  background: #b9b8b4 url('/site/wall.webp') 30% 30% / calc(900 * var(--mm));
-  box-shadow: inset 0 0 calc(40 * var(--mm)) #14181b66;
-  inset: -1px;
-  transform: translateY(104%);
-}
 /* 작업자가 그어 둔 주황 선 */
 .mark {
   position: absolute;
-  border: 2.5px solid var(--safety);
+  border: 1.5px solid var(--safety);
   border-radius: 50%;
   inset: -8px;
 }
@@ -119,18 +106,17 @@
   position: absolute;
   bottom: 5px;
   left: 50%;
-  font-family: var(--font-draft);
+  font-family: var(--font-round);
   font-size: 22px;
   line-height: 1;
   transform: translateX(-50%);
   white-space: nowrap;
 }
 .dim b {
-  font-size: 36px;
+  font-size: 46px;
   font-weight: 400;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.05em;
   margin: 0 0.12em 0 0.16em;
-  -webkit-text-stroke: 0.02em currentColor;
 }
 .dim small {
   font-size: 17px;
@@ -161,9 +147,10 @@
 }
 .grip::after {
   position: absolute;
-  border: 3px solid var(--ink);
+  border: 3px solid var(--paper);
   border-radius: 50%;
   background: var(--safety);
+  box-shadow: 0 1px 5px #14181b66;
   content: '';
   inset: 13px;
   transition: inset 0.2s;
@@ -193,35 +180,9 @@
   }
 }
 
-/* 한 번만: 선을 긋고, 원통이 벽 너머로 밀려나 떨어지면 빛이 들어온다. */
 @media (prefers-reduced-motion: no-preference) {
-  .stage[data-intro='true'] .mark {
-    animation: draw 0.7s 0.15s cubic-bezier(0.6, 0, 0.3, 1) backwards;
-    mask: conic-gradient(#000 var(--turn), transparent 0);
-  }
-  .stage[data-intro='true'] .far {
-    animation: push 0.6s 0.85s cubic-bezier(0.5, 0, 0.6, 1) backwards;
-  }
-  .stage[data-intro='true'] .plug {
-    animation: fall 0.5s 1.45s cubic-bezier(0.55, 0, 0.9, 0.6) backwards;
-  }
   .reference {
     animation: arrive 0.3s ease-out;
-  }
-}
-@keyframes draw {
-  from {
-    --turn: 0deg;
-  }
-}
-@keyframes push {
-  from {
-    transform: none;
-  }
-}
-@keyframes fall {
-  from {
-    transform: none;
   }
 }
 @keyframes arrive {

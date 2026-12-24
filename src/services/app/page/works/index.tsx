@@ -8,7 +8,7 @@ import site from '@/services/app/_components/site.module.css'
 export default function WorksPage({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <PageTitle>{siteCopy.nav.works}</PageTitle>
+      <PageTitle title={siteCopy.titles.works}>{siteCopy.nav.works}</PageTitle>
       <section className={site.floor}>{children}</section>
     </>
   )

@@ -31,7 +31,7 @@
   margin-top: clamp(34px, 4.4vw, 70px);
 }
 .body dl {
-  border-top: 1.5px solid var(--ink);
+  border-top: 1px solid var(--ink);
   margin-top: 2em;
   font-size: clamp(16px, 1.15vw, 18px);
 }

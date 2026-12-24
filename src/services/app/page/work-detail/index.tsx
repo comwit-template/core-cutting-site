@@ -31,7 +31,7 @@ export default function WorkDetail() {
           <ArrowLeftIcon />
           {siteCopy.nav.works}
         </Link>
-        <h1 className="type-title">{item.title}</h1>
+        <h1 className="text-[clamp(32px,3.8vw,62px)] leading-[1.25] font-medium tracking-[-0.05em]">{item.title}</h1>
         <p>
           {item.area} · {item.space}
         </p>
@@ -42,7 +42,7 @@ export default function WorkDetail() {
         </div>
         <section className={styles.body}>
           <div>
-            <p className="text-[clamp(19px,1.6vw,26px)] leading-[1.65] font-semibold">
+            <p className="text-[clamp(18px,1.45vw,23px)] leading-[1.75] font-medium">
               {item.summary}
             </p>
             <dl>

@@ -17,7 +17,10 @@ export default function ContactPage() {
   return (
     <div className={styles.page}>
       <header>
-        <h1 className="type-hero">{siteCopy.nav.contact}</h1>
+        <h1>
+          <span className="type-hero block">{siteCopy.titles.contact}</span>
+          <span className="type-heading mt-[0.6em] block">{siteCopy.nav.contact}</span>
+        </h1>
         <HoleStage
           className={styles.stage}
           hole={shown}

@@ -62,7 +62,7 @@ export function SiteForm({ content }: { content: SiteContent }) {
             <TextField key={index} label={index ? '큰 글씨 둘째 줄' : '큰 글씨 첫째 줄'} required>
               <Input
                 value={hero.headline[index]}
-                maxLength={10}
+                maxLength={14}
                 onChange={(event) => {
                   const headline: [string, string] = [...hero.headline]
                   headline[index] = event.target.value
@@ -71,6 +71,25 @@ export function SiteForm({ content }: { content: SiteContent }) {
               />
             </TextField>
           ))}
+        </div>
+        <TextField label="큰 글씨 아래 한 줄" required>
+          <Input
+            value={hero.body}
+            maxLength={60}
+            onChange={(event) => patch('hero', { body: event.target.value })}
+          />
+        </TextField>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-[220px_150px]">
+          <PhotoField
+            label="넓은 화면 사진"
+            image={hero.image}
+            onChange={(image) => patch('hero', { image })}
+          />
+          <PhotoField
+            label="휴대폰 사진"
+            image={hero.tall}
+            onChange={(tall) => patch('hero', { tall })}
+          />
         </div>
       </AdminSection>
 

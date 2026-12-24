@@ -34,7 +34,7 @@ type Field = (typeof ORDER)[number]
 
 const inputLook = 'h-14 rounded-[2px] border-[1.5px] border-ink/25 bg-white px-4 text-[18px]'
 /** 이름과 오류는 단추 묶음(FieldGroup)과 같은 크기로 맞춘다. */
-const field = 'gap-3! [&_label]:text-[18px] [&_label]:font-extrabold [&_p]:text-[15px] [&_p]:font-semibold'
+const field = 'gap-3! [&_label]:text-[18px] [&_label]:font-bold [&_p]:text-[15px] [&_p]:font-semibold'
 
 export function ContactForm() {
   const { services } = useContent()
@@ -255,8 +255,8 @@ export function ContactForm() {
         </TextField>
       </div>
 
-      <div id="field-agreed" className="border-t-2 border-ink/20 pt-6">
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[18px] font-extrabold">
+      <div id="field-agreed" className="border-t border-ink/25 pt-6">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[18px] font-bold">
           <Checkbox
             checked={agreed}
             onCheckedChange={(value) => {
