@@ -1,0 +1,330 @@
+/* 모든 고객 화면이 함께 쓰는 틀: 콘크리트 벽, 여백, 위 막대, 아래 단추, 맨 아래 정보. */
+.site {
+  --gutter: max(5vw, (100vw - 1320px) / 2);
+  --bar: clamp(64px, 5vw, 76px);
+  --dock: 0px;
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  /* 거푸집 이음줄이 첫 화면의 제목과 구멍을 피해 지나가는 자리 */
+  --panel: calc(50vw - 742px) -150px / 2000px;
+  background: var(--wall) url('/site/wall.webp') var(--panel);
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+}
+.site main {
+  flex: 1;
+}
+.site section {
+  scroll-margin-top: var(--bar);
+}
+.site svg {
+  flex-shrink: 0;
+}
+.floor {
+  background: var(--paper);
+  padding: max(40px, 4.4vw) var(--gutter) max(64px, 7vw);
+}
+
+.header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  height: var(--bar);
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #1f252838;
+  background: var(--wall) url('/site/wall.webp') var(--panel);
+  padding: 0 var(--gutter);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-draft);
+  font-size: clamp(24px, 1.9vw, 29px);
+  gap: 0.36em;
+  letter-spacing: -0.04em;
+  -webkit-text-stroke: 0.03em currentColor;
+}
+.brand svg {
+  width: auto;
+  height: 1.12em;
+}
+.nav {
+  display: flex;
+  height: 100%;
+  font-size: clamp(16px, 1.15vw, 18px);
+  font-weight: 650;
+  gap: clamp(20px, 2.6vw, 40px);
+}
+.nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.nav a::after {
+  position: absolute;
+  height: 3px;
+  background: var(--safety);
+  content: '';
+  inset: auto 0 -1px;
+  transform: scaleX(0);
+  transition: transform 0.25s;
+}
+.nav a:hover::after,
+.nav a[aria-current='page']::after {
+  transform: none;
+}
+.hotline {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(18px, 1.4vw, 22px);
+  font-weight: 750;
+  gap: 0.4em;
+}
+.hotline svg,
+.dock svg,
+.call svg {
+  width: 0.92em;
+  height: 0.92em;
+  fill: currentColor;
+  stroke-width: 1.25;
+}
+.menu,
+.dock {
+  display: none;
+}
+
+/* 맞춘 크기가 있을 때 넓은 화면 아래에 뜨는 막대 */
+.carry {
+  position: sticky;
+  z-index: 8;
+  bottom: 20px;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  background: var(--wall);
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    0 12px 30px #14181b40;
+  gap: 26px;
+  /* 본문 위에 겹쳐 떠서 아래에 빈 띠를 남기지 않는다. */
+  height: 78px;
+  margin: -98px var(--gutter) 20px auto;
+  padding: 10px 10px 10px 24px;
+}
+.carry p {
+  font-family: var(--font-draft);
+  font-size: 22px;
+}
+.carry small {
+  font-family: var(--font-pretendard);
+  font-size: 16px;
+  font-weight: 600;
+  margin-left: 0.7em;
+}
+
+/* 주황 판에 뚫린 구멍으로 하늘이 보이는 전화 띠 */
+.call {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  align-items: center;
+  background: var(--safety);
+  gap: 4vw;
+  grid-template-columns: 1fr auto;
+  padding: clamp(48px, 5vw, 80px) var(--gutter);
+}
+.call a {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(42px, 6.4vw, 100px);
+  font-weight: 800;
+  gap: 0.2em;
+  letter-spacing: -0.05em;
+  line-height: 1.32;
+  white-space: nowrap;
+}
+.call a svg {
+  width: 0.7em;
+  height: 0.7em;
+}
+.sky {
+  overflow: hidden;
+  width: clamp(150px, 19vw, 290px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #14181b33;
+}
+.sky img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 판의 두께. 구멍 위쪽 안쪽에 그늘이 진다. */
+.sky::after {
+  position: relative;
+  display: block;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-shadow:
+    inset 0 14px 0 #b63c0e,
+    inset 0 24px 22px #14181b66;
+  content: '';
+  margin-top: -100%;
+}
+
+.footer {
+  display: grid;
+  color: var(--ink);
+  font-size: clamp(14px, 1.05vw, 16px);
+  gap: 1.6em;
+  padding: clamp(34px, 3.4vw, 54px) var(--gutter);
+}
+.footer a:hover {
+  text-decoration: underline;
+}
+.footer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer address {
+  display: flex;
+  flex-wrap: wrap;
+  font-style: normal;
+  gap: 0.4em 1.5em;
+}
+.top {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+@media (max-width: 800px) {
+  .site {
+    --bar: 58px;
+    --gutter: 20px;
+    --dock: calc(72px + env(safe-area-inset-bottom));
+    --panel: calc(50vw - 520px) -172px / 1080px;
+  }
+  .brand {
+    font-size: 23px;
+  }
+  .hotline,
+  .carry {
+    display: none;
+  }
+  .menu {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px;
+    place-items: center;
+  }
+  .menu svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 2.2;
+  }
+  .nav {
+    position: absolute;
+    display: none;
+    height: auto;
+    border-bottom: 1.5px solid var(--ink);
+    background: var(--wall-soft);
+    box-shadow: 0 22px 30px #14181b26;
+    font-size: 19px;
+    inset: 100% 0 auto;
+    padding: 4px 20px 12px;
+  }
+  .nav[data-open='true'] {
+    display: grid;
+    gap: 0;
+  }
+  .nav a {
+    border-bottom: 1px solid #1f252826;
+    padding: 17px 0;
+  }
+  .nav a:last-child {
+    border: 0;
+  }
+  .nav a::after {
+    display: none;
+  }
+  .nav a[aria-current='page'] {
+    font-weight: 800;
+  }
+  /* 모바일에서는 전화와 문의가 언제나 엄지 자리에 있다. */
+  .dock {
+    position: fixed;
+    z-index: 9;
+    display: grid;
+    height: var(--dock);
+    align-items: start;
+    border-top: 1px solid #1f252838;
+    background: var(--wall-soft);
+    font-weight: 750;
+    gap: 8px;
+    grid-template-columns: 1fr 1.6fr;
+    inset: auto 0 0;
+    padding: 9px 12px 0;
+  }
+  .dock a {
+    display: flex;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: 17px;
+    gap: 0.45em;
+    letter-spacing: -0.03em;
+  }
+  .dock a:first-child {
+    box-shadow: inset 0 0 0 1.5px var(--ink);
+  }
+  .dock a:last-child:not(:first-child) {
+    background: var(--safety);
+  }
+  .dock b {
+    font-family: var(--font-draft);
+    font-weight: 400;
+    -webkit-text-stroke: 0.03em currentColor;
+  }
+  .call {
+    grid-template-columns: 100%;
+    padding-top: 72px;
+  }
+  .call a {
+    font-size: min(10.4vw, 60px);
+  }
+  .sky {
+    position: absolute;
+    top: -74px;
+    right: -36px;
+    width: 160px;
+  }
+  .footer {
+    padding-bottom: calc(var(--dock) + 30px);
+  }
+  .footer address {
+    flex-direction: column;
+  }
+  .dock[data-only='call'] {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::before,
+  .site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,90 @@
+.ruler {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  grid-template-columns: 44px 1fr 44px;
+}
+.ruler button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+.ruler button:hover {
+  background: #1f252814;
+}
+.ruler button svg {
+  width: 22px;
+  height: 22px;
+}
+/* 눈금은 바늘의 가운데가 움직이는 폭에 맞춘다: 양쪽으로 바늘 반 폭(20px)씩 안쪽이다. */
+.tape {
+  position: relative;
+  height: 62px;
+}
+.tape > div {
+  position: absolute;
+  border-top: 1.5px solid var(--ink);
+  inset: 14px 20px 0;
+}
+.tape svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  height: 20px;
+  stroke: var(--ink);
+  stroke-width: 1.2;
+}
+.tape span {
+  position: absolute;
+  top: 24px;
+  font-family: var(--font-draft);
+  font-size: 15px;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transform: translateX(-50%);
+}
+.tape input {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  appearance: none;
+  background: none;
+  cursor: grab;
+  inset: 0;
+  touch-action: pan-y;
+}
+.tape input:active {
+  cursor: grabbing;
+}
+.tape input::-webkit-slider-thumb {
+  width: 40px;
+  height: 62px;
+  appearance: none;
+  background:
+    radial-gradient(circle at 50% 14px, var(--safety) 7.5px, var(--ink) 8px 11px, transparent 11.6px),
+    linear-gradient(var(--safety), var(--safety)) 50% 24px / 3px 24px no-repeat;
+}
+.tape input::-moz-range-thumb {
+  width: 40px;
+  height: 62px;
+  border: 0;
+  background:
+    radial-gradient(circle at 50% 14px, var(--safety) 7.5px, var(--ink) 8px 11px, transparent 11.6px),
+    linear-gradient(var(--safety), var(--safety)) 50% 24px / 3px 24px no-repeat;
+}
+.tape input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (max-width: 800px) {
+  .ruler {
+    gap: 0;
+    grid-template-columns: 40px 1fr 40px;
+  }
+  .ruler button {
+    width: 40px;
+  }
+  .tape span {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,231 @@
+/* 주황 선을 긋는 만큼 */
+@property --turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 360deg;
+}
+/* 벽에 뚫린 구멍. --mm 은 그림 속 1mm 의 길이고, 구멍과 비교 그림이 같은 값을 쓴다. */
+.stage {
+  position: relative;
+  container-type: size;
+  user-select: none;
+}
+.field {
+  /* 가장 큰 구멍과 옆의 손바닥, 위의 치수선이 언제나 들어가는 크기 */
+  --mm: min((100cqw - var(--gap) - 6px) / (var(--max) + 104), (100cqh - 78px) / var(--max));
+  --gap: clamp(22px, 5cqw, 40px);
+  position: absolute;
+  bottom: 6px;
+  display: grid;
+  width: calc(var(--max) * var(--mm));
+  height: calc(var(--max) * var(--mm));
+  left: calc((100cqw - (var(--max) + 104) * var(--mm) - var(--gap)) / 2);
+  place-items: center;
+}
+.hole {
+  position: relative;
+  width: calc(var(--d) * var(--mm));
+  aspect-ratio: 1;
+}
+.bore,
+.far {
+  overflow: hidden;
+  border-radius: 50%;
+}
+/* 안쪽 벽: 잘려 나간 자갈의 단면이 보인다. 위는 그늘지고 아래는 바깥 빛을 받는다. */
+.bore {
+  position: absolute;
+  background: url('/site/bore.webp') 50% / calc(300 * var(--mm));
+  inset: 0;
+  isolation: isolate;
+}
+.bore::before {
+  position: absolute;
+  background:
+    radial-gradient(
+      circle at calc(50% + var(--sx) * 100%) calc(50% + var(--sy) * 100%),
+      transparent calc(var(--k) * 50%),
+      #14181b00 calc(var(--k) * 50% + 1px),
+      #14181b4d 71%
+    ),
+    linear-gradient(172deg, #111518a6 6%, #11151852 34%, #fffaf02e 66%, #fffaf073);
+  content: '';
+  inset: 0;
+}
+.bore::after {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 calc(5 * var(--mm)) calc(10 * var(--mm)) #0c0f11b3,
+    inset 0 0 0 1px #14181b59;
+  content: '';
+  inset: 0;
+}
+/* 벽 뒤쪽 테두리. 이 안으로 하늘이 보인다. */
+.far {
+  position: absolute;
+  box-shadow: 0 0 calc(16 * var(--mm)) #fffdf6b3;
+  inset: 0;
+  transform: translate(calc(var(--sx) * 100%), calc(var(--sy) * 100%)) scale(var(--k));
+}
+.far img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: calc(var(--max) * 1.32 * var(--mm));
+  max-width: none;
+  height: auto;
+  transform: translate(-46%, -50%);
+}
+.plug {
+  position: absolute;
+  background: #b9b8b4 url('/site/wall.webp') 30% 30% / calc(900 * var(--mm));
+  box-shadow: inset 0 0 calc(40 * var(--mm)) #14181b66;
+  inset: -1px;
+  transform: translateY(104%);
+}
+/* 작업자가 그어 둔 주황 선 */
+.mark {
+  position: absolute;
+  border: 2.5px solid var(--safety);
+  border-radius: 50%;
+  inset: -8px;
+}
+
+/* 치수선: 구멍의 양 끝에서 올라온 가는 선과 숫자 */
+.dim {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 24px);
+  left: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.dim::before,
+.dim::after {
+  position: absolute;
+  top: -8px;
+  width: 1px;
+  height: calc(var(--d) * var(--mm) / 2 + 32px);
+  background: linear-gradient(var(--ink) 24px, #1f252833 24px);
+  content: '';
+}
+.dim::before {
+  left: 0;
+}
+.dim::after {
+  right: 0;
+}
+.dim span {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  font-family: var(--font-draft);
+  font-size: 22px;
+  line-height: 1;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.dim b {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  margin: 0 0.12em 0 0.16em;
+  -webkit-text-stroke: 0.02em currentColor;
+}
+.dim small {
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.reference {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--gap));
+  width: auto;
+  max-width: none;
+  height: calc(var(--tall) * var(--mm));
+  filter: drop-shadow(calc(3 * var(--mm)) calc(5 * var(--mm)) calc(5 * var(--mm)) #14181b59);
+  transform: translateY(-50%);
+}
+
+/* 가장자리를 끄는 손잡이. 그림은 작아도 손가락이 닿는 자리는 넓다. */
+.grip {
+  position: absolute;
+  top: calc(50% + 35.36% + 5px);
+  left: calc(50% + 35.36% + 5px);
+  width: 48px;
+  height: 48px;
+  cursor: nwse-resize;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+}
+.grip::after {
+  position: absolute;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--safety);
+  content: '';
+  inset: 13px;
+  transition: inset 0.2s;
+}
+.grip:hover::after,
+.grip:active::after {
+  inset: 9px;
+}
+
+@container (max-width: 480px) {
+  .field {
+    --gap: 20px;
+    --mm: min((100cqw - 20px) / (var(--max) + 96), (100cqh - 58px) / var(--max));
+    left: 0;
+  }
+  .dim {
+    bottom: calc(100% + 16px);
+  }
+  .dim span {
+    font-size: 18px;
+  }
+  .dim b {
+    font-size: 28px;
+  }
+  .dim small {
+    font-size: 14px;
+  }
+}
+
+/* 한 번만: 선을 긋고, 원통이 벽 너머로 밀려나 떨어지면 빛이 들어온다. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage[data-intro='true'] .mark {
+    animation: draw 0.7s 0.15s cubic-bezier(0.6, 0, 0.3, 1) backwards;
+    mask: conic-gradient(#000 var(--turn), transparent 0);
+  }
+  .stage[data-intro='true'] .far {
+    animation: push 0.6s 0.85s cubic-bezier(0.5, 0, 0.6, 1) backwards;
+  }
+  .stage[data-intro='true'] .plug {
+    animation: fall 0.5s 1.45s cubic-bezier(0.55, 0, 0.9, 0.6) backwards;
+  }
+  .reference {
+    animation: arrive 0.3s ease-out;
+  }
+}
+@keyframes draw {
+  from {
+    --turn: 0deg;
+  }
+}
+@keyframes push {
+  from {
+    transform: none;
+  }
+}
+@keyframes fall {
+  from {
+    transform: none;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}

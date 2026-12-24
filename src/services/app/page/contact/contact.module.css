@@ -1,0 +1,143 @@
+/* 넓은 화면에서는 고르는 동안 벽의 구멍이 옆에서 함께 바뀐다. */
+.page {
+  display: grid;
+  min-height: calc(100svh - var(--bar));
+  grid-template-columns: 1fr 1.15fr;
+}
+.page > header {
+  position: sticky;
+  top: var(--bar);
+  display: flex;
+  height: calc(100svh - var(--bar));
+  flex-direction: column;
+  justify-content: space-between;
+  align-self: start;
+  gap: 16px;
+  padding: 2.6vw 2.4vw 32px var(--gutter);
+}
+.page > header h1 {
+  font-size: clamp(44px, 5vw, 84px);
+}
+.stage {
+  min-height: 0;
+  flex: 1;
+}
+.page > header > div:last-child {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 550;
+  gap: 20px;
+}
+.page > header p {
+  text-align: right;
+}
+.page > header p span {
+  display: block;
+}
+.page > header b {
+  font-weight: 800;
+}
+.page > header a {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(22px, 1.9vw, 30px);
+  font-weight: 800;
+  gap: 0.35em;
+  white-space: nowrap;
+}
+.page > header a svg {
+  width: 0.85em;
+  height: 0.85em;
+  fill: currentColor;
+}
+.paper {
+  background: var(--paper);
+  padding: max(40px, 3.6vw) var(--gutter) max(56px, 5vw) 4.4vw;
+}
+/* 좁은 화면에서는 구멍이 고르는 칸 바로 위에 있다. */
+.strip {
+  display: none;
+}
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px 26px;
+  margin-top: 14px;
+}
+.options p {
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+
+.list {
+  display: grid;
+  border-top: 1.5px solid var(--ink);
+  margin-top: 18px;
+}
+.list li {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  border-bottom: 1px solid #1f25282e;
+}
+.list button:first-child {
+  min-height: 52px;
+  flex: 1;
+  justify-content: flex-start;
+  font-size: 17px;
+  font-weight: 600;
+  gap: 12px;
+  text-align: left;
+}
+.list li[data-active='true'] button:first-child {
+  font-weight: 800;
+}
+.list i {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.list li[data-active='true'] i {
+  background: var(--safety);
+}
+.list li > button + button {
+  width: 44px;
+  height: 44px;
+}
+.list svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 1000px) {
+  .page {
+    grid-template-columns: 100%;
+  }
+  .page > header {
+    position: static;
+    height: auto;
+    padding: 10px var(--gutter) 20px;
+  }
+  .page > header > .stage,
+  .page > header > div:last-child {
+    display: none;
+  }
+  .paper {
+    padding: 28px var(--gutter) 48px;
+  }
+  .strip {
+    display: block;
+    height: 250px;
+    background: var(--wall) url('/site/wall.webp') 20% 30% / 1080px;
+    margin: 0 calc(-1 * var(--gutter)) 8px;
+    padding: 0 var(--gutter);
+  }
+  .strip > div {
+    height: 100%;
+  }
+}
