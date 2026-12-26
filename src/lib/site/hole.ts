@@ -4,9 +4,9 @@
  */
 import type { HoleSpec } from './index'
 
-/** 지름 150mm · 두께 200mm · 4개 */
+/** 지름 150mm · 벽 두께 200mm · 4개 */
 export const holeLine = ({ diameter, thickness, count }: HoleSpec) =>
-  `지름 ${diameter}mm · 두께 ${thickness}mm · ${count}개`
+  `지름 ${diameter}mm · 벽 두께 ${thickness}mm · ${count}개`
 
 /** Ø150 × 4 */
 export const holeShort = ({ diameter, count }: HoleSpec) => `Ø${diameter} × ${count}`

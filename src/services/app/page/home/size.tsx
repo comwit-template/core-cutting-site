@@ -42,7 +42,7 @@ export function Size() {
       </div>
       <div className={styles.options}>
         <div>
-          <p>{siteCopy.hole.thickness}</p>
+          <p>{siteCopy.hole.thickness} (mm)</p>
           <ThicknessPicker />
         </div>
         <div>

@@ -150,7 +150,7 @@ export type WorkView = WorkInput & { id: string }
 
 /** 목록에 쓰는 한 줄. 예: 서울 성동구 · 아파트 · Ø70 × 2 */
 export const workLine = (work: Pick<WorkInput, 'area' | 'space' | 'hole' | 'cut'>) =>
-  [work.area, work.space, work.hole ? holeShort(work.hole) : work.cut].join(' · ')
+  [work.area, work.space, work.hole ? `지름 ${work.hole.diameter}mm · ${work.hole.count}개` : work.cut].join(' · ')
 
 export const PHOTO_LIMIT = 5
 export const uploadType = z.enum(['image/webp', 'image/jpeg'])
@@ -168,24 +168,24 @@ export function formatPhone(value: string) {
 }
 
 /** 2026-01-05 */
-const day = z.iso.date('날짜를 골라 주세요.')
+const day = z.iso.date('희망 작업일을 선택하거나 일정 미정을 눌러 주세요.')
 
 export const inquirySchema = z.object({
   /** 고른 작업 종류의 이름. */
   works: z.array(line(16)).min(1, '어떤 작업인지 골라 주세요.').max(6),
   /** 맞춰 본 구멍. 비어 있으면 크기를 모르거나 자르기만 하는 작업이다. */
   holes: z.array(holeSchema).max(HOLE_LIMIT),
-  cut: z.string().trim().max(80, '80자까지 쓸 수 있어요.'),
-  surface: z.enum(siteCopy.form.surface.options, '어디에 하는 작업인지 골라 주세요.'),
-  area: z.string().trim().min(2, '지역을 적어 주세요.').max(60, '60자까지 쓸 수 있어요.'),
+  cut: z.string().trim().max(80, '80자 이내로 입력해 주세요.'),
+  surface: z.enum(siteCopy.form.surface.options, '작업 부위를 선택해 주세요.'),
+  area: z.string().trim().min(2, '지역을 적어 주세요.').max(60, '60자 이내로 입력해 주세요.'),
   /** null 은 아직 정하지 않았다는 답이다. */
   wantedDate: day.nullable(),
-  note: z.string().trim().max(200, '200자까지 쓸 수 있어요.'),
+  note: z.string().trim().max(200, '200자 이내로 입력해 주세요.'),
   phone: z
     .string()
     .transform(formatPhone)
     .pipe(z.string().regex(/^0\d{1,2}-\d{3,4}-\d{4}$/, '연락받을 번호를 확인해 주세요.')),
-  agreed: z.literal(true, '동의가 필요해요.'),
+  agreed: z.literal(true, '온라인 문의에는 개인정보 수집·이용 동의가 필요합니다.'),
 })
 export type InquiryInput = z.infer<typeof inquirySchema>
 

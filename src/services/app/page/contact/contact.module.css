@@ -16,6 +16,10 @@
   gap: 16px;
   padding: 2.6vw 2.4vw 32px var(--gutter);
 }
+img.stage {
+  width: 100%;
+  object-fit: cover;
+}
 .stage {
   min-height: 0;
   flex: 1;
@@ -90,7 +94,8 @@
   justify-content: flex-start;
   font-size: 17px;
   font-weight: 600;
-  gap: 12px;
+  gap: 8px;
+  white-space: normal;
   text-align: left;
 }
 .list li[data-active='true'] button:first-child {

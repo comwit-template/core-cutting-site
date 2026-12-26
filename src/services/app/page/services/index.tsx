@@ -35,7 +35,7 @@ export default function ServicesPage() {
                   actions.ask(title, diameter && !isPicked ? { ...current, diameter } : null)
                 }
               >
-                {diameter ? '크기 맞춰 문의' : '이 작업 문의'}
+                {diameter ? '천공 치수 선택하기' : '절단 견적 문의'}
                 <ArrowRightIcon />
               </Link>
             </div>

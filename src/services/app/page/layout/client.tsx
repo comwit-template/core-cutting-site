@@ -17,7 +17,7 @@ export function AppLayoutClient({ children }: { children: React.ReactNode }) {
   if (!site.content.data)
     return (
       <main className="grid min-h-dvh place-items-center bg-wall px-6 text-center text-ink">
-        <h1 className="type-title">아직 업체 정보를 넣지 않았어요.</h1>
+        <h1 className="type-title">현재 사이트를 준비하고 있습니다.</h1>
       </main>
     )
   return (

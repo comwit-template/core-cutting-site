@@ -4,7 +4,7 @@ import { boreView, clampStep, coreWeight, holeLine, holeShort, rulerMarks, sizeL
 const hole = { diameter: 150, thickness: 200, count: 4 }
 
 it('크기를 읽는 말로 바꾼다', () => {
-  expect(holeLine(hole)).toBe('지름 150mm · 두께 200mm · 4개')
+  expect(holeLine(hole)).toBe('지름 150mm · 벽 두께 200mm · 4개')
   expect(holeShort(hole)).toBe('Ø150 × 4')
   expect(sizeLabel({ holes: [hole, { ...hole, diameter: 70, count: 1 }], cut: '폭 30cm' })).toBe(
     'Ø150 × 4, Ø70 × 1, 폭 30cm',

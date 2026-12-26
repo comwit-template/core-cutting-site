@@ -122,7 +122,7 @@ it('크기를 몰라도 받는다', async () => {
   expect(item).toMatchObject({
     holes: [],
     sizeLabel: '크기는 현장에서',
-    dateLabel: '아직 안 정했어요',
+    dateLabel: '일정 미정',
   })
 })
 

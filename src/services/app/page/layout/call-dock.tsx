@@ -33,7 +33,7 @@ export function CallDock() {
         >
           {isPicked ? (
             <>
-              <b>Ø{current.diameter}</b> 이 크기로 문의
+              <b>Ø{current.diameter}mm</b> 이 크기로 문의
             </>
           ) : (
             siteCopy.nav.contact
@@ -53,7 +53,7 @@ export function CarryBar() {
   return (
     <div className={styles.carry}>
       <p>
-        Ø{current.diameter}
+        Ø{current.diameter}mm
         <small>
           {holeLine(current).split(' · ').slice(1).join(' · ')}
           {holes.length > 1 ? ` 외 ${holes.length - 1}가지` : ''}

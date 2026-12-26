@@ -8,7 +8,7 @@ import styles from './home.module.css'
 
 /** 첫 화면. 벽에 원 하나가 열리고, 그 원이 넓어지며 빛이 든 방이 드러난다. 처음 한 번만 움직인다. */
 export function Hero() {
-  const { hero } = useContent()
+  const { hero, company } = useContent()
   return (
     <section className={styles.hero}>
       <picture>
@@ -29,14 +29,17 @@ export function Hero() {
       <h1 className="type-mega">
         <span>{hero.headline[0]}</span> <span>{hero.headline[1]}</span>
       </h1>
+      <p className={styles.intro}>
+        {hero.body}
+        <span>{company.area}</span>
+      </p>
       <div>
-        <p className="type-body">{hero.body}</p>
         <Link href="/contact" className={plateButton()}>
-          {siteCopy.nav.contact}
+          {siteCopy.nav.contact}하기
           <ArrowRightIcon />
         </Link>
         <a href="#size">
-          크기 맞춰 보기
+          구멍 지름 비교
           <ArrowDownIcon />
         </a>
       </div>

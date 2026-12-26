@@ -26,10 +26,10 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     throw new ActionError('적은 내용을 다시 확인해 주세요.')
 
   const site = await siteRepository.find()
-  if (!site) throw new ActionError('지금은 문의를 받을 수 없어요. 전화로 문의해 주세요.')
+  if (!site) throw new ActionError('지금은 온라인 문의를 받지 않습니다. 전화로 문의해 주세요.')
   // 고르는 사이에 작업 종류가 바뀐 경우다.
   if (!parsed.data.works.every((title) => site.services.some((service) => service.title === title)))
-    throw new ActionError('작업 종류가 바뀌었어요. 화면을 새로 고친 뒤 다시 골라 주세요.')
+    throw new ActionError('작업 종류가 바뀌었습니다. 화면을 새로 고친 뒤 다시 골라 주세요.')
 
   const since = new Date(Date.now() - HOUR)
   const [samePhone, all] = await Promise.all([
@@ -37,7 +37,7 @@ async function _create(input: InquiryInput, photoTypes: UploadType[]): Promise<C
     inquiryRepository.countSince(since),
   ])
   if (samePhone >= PER_PHONE || all >= PER_SITE)
-    throw new ActionError('지금은 문의를 더 받을 수 없어요. 전화로 문의해 주세요.')
+    throw new ActionError('온라인 문의 횟수를 초과했습니다. 전화로 문의해 주세요.')
 
   const id = await inquiryRepository.create(parsed.data)
   try {

@@ -36,14 +36,15 @@ const inputLook = 'h-14 rounded-[2px] border-[1.5px] border-ink/25 bg-white px-4
 /** 이름과 오류는 단추 묶음(FieldGroup)과 같은 크기로 맞춘다. */
 const field = 'gap-3! [&_label]:text-[18px] [&_label]:font-bold [&_p]:text-[15px] [&_p]:font-semibold'
 
-export function ContactForm() {
-  const { services } = useContent()
+type SizeProps = { sizeUnknown: boolean; setSizeUnknown(value: boolean): void }
+
+export function ContactForm({ sizeUnknown, setSizeUnknown }: SizeProps) {
+  const { services, hole } = useContent()
   const { tool, holes, current, isPicked, works, actions } = useHole()
   const chosen = services.filter((service) => works.includes(service.title))
   // 뚫는 작업이면 크기를 맞춰 보게 하고, 자르는 작업이면 치수를 묻는다.
   const drills = chosen.some((service) => service.diameter !== null)
   const cuts = chosen.some((service) => service.diameter === null)
-  const [sizeUnknown, setSizeUnknown] = useState(false)
   const [cut, setCut] = useState('')
   const [surface, setSurface] = useState('')
   const [area, setArea] = useState('')
@@ -76,7 +77,7 @@ export function ContactForm() {
     })
     const next: typeof errors = {}
     if (drills && !sizeUnknown && !isPicked)
-      next.holes = `줄자를 밀어 크기를 맞추거나 “${words.unknown}”를 눌러 주세요.`
+      next.holes = `구멍 지름을 선택하거나 “${words.unknown}”를 눌러 주세요.`
     if (!parsed.success)
       for (const issue of parsed.error.issues) next[issue.path[0] as Field] ??= issue.message
     setErrors(next)
@@ -95,6 +96,10 @@ export function ContactForm() {
 
   return (
     <form noValidate onSubmit={submit} className="grid max-w-[820px] gap-10">
+      <div className={cn('grid gap-2 text-[16px] font-semibold', !sampleSite && 'min-[1001px]:hidden')}>
+        <p className="min-[1001px]:hidden">{hole.note}</p>
+        {sampleSite ? <p>미리보기에서는 문의 내용과 사진을 업체에 전송하지 않습니다.</p> : null}
+      </div>
       <FieldGroup name="works" label={form.works.label} hint={form.works.hint} error={errors.works}>
         <Choices
           options={services.map((service) => service.title)}
@@ -110,6 +115,7 @@ export function ContactForm() {
         <FieldGroup
           name="holes"
           label={form.holes.label}
+          hint="용도별 지름은 참고용입니다. 배관과 보온재 두께에 따라 달라질 수 있습니다."
           error={isPicked || sizeUnknown ? undefined : errors.holes}
         >
           {sizeUnknown ? null : (
@@ -126,7 +132,7 @@ export function ContactForm() {
               <HolePresets className="flex-wrap" />
               <div className={styles.options}>
                 <div>
-                  <p>{words.thickness}</p>
+                  <p>{words.thickness} (mm)</p>
                   <ThicknessPicker />
                 </div>
                 <div>
@@ -240,7 +246,12 @@ export function ContactForm() {
       </div>
 
       <div id="field-phone">
-        <TextField label={form.phone.label} error={errors.phone} className={field}>
+        <TextField
+          label={form.phone.label}
+          helperText={sampleSite ? '미리보기에는 010-0000-0000을 사용할 수 있습니다.' : undefined}
+          error={errors.phone}
+          className={field}
+        >
           <Input
             type="tel"
             className={inputLook}
@@ -291,7 +302,7 @@ export function ContactForm() {
         ) : null}
         {sampleSite ? (
           <p className="mb-3 text-[16px] font-semibold">
-            견본 홈페이지예요. 문의는 이 브라우저에만 남고 실제로 접수되지 않아요.
+            문의는 접수되지 않습니다. 입력한 내용은 이 브라우저에만 남습니다.
           </p>
         ) : null}
         <Button
@@ -301,7 +312,9 @@ export function ContactForm() {
           disabled={inquiry.isSending}
           className={cn(plateButton(), 'h-16 w-full justify-center text-[20px]')}
         >
-          {inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
+          {sampleSite
+            ? inquiry.isSending ? '준비 중…' : '문의 내용 미리보기'
+            : inquiry.isSending ? '보내는 중…' : '견적 문의 보내기'}
         </Button>
       </div>
     </form>

@@ -52,7 +52,7 @@ export function PhotoPicker({
           onClick={() => input.current?.click()}
         >
           <CameraIcon className="size-7" />
-          사진 넣기
+          사진 첨부
         </Button>
       ) : null}
       <Input

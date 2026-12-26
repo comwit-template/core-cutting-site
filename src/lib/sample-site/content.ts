@@ -38,7 +38,7 @@ export const content: SiteContent = {
   },
   hero: {
     headline: ['One clean', 'circle'],
-    body: '콘크리트를 뚫고 자릅니다. 딱 그 자리에, 딱 그 크기로.',
+    body: '콘크리트 코어 천공과 벽체·바닥 절단',
     image: { url: '/site/hero.webp', width: 1536, height: 1024, thumb: '/site/hero-s.webp' },
     tall: { url: '/site/hero-tall.webp', width: 1024, height: 1536, thumb: '/site/hero-tall-s.webp' },
   },
@@ -48,7 +48,7 @@ export const content: SiteContent = {
     start: { diameter: 300, thickness: 200, count: 1 },
     // 철근이 들지 않은 보통 콘크리트의 어림값.
     density: 2300,
-    note: '가격은 현장을 보고 정해요.',
+    note: '견적은 현장 확인 후 안내합니다.',
     // 흔히 쓰는 크기의 어림값이다. 배관과 보온재 굵기에 따라 달라지니 관리자에서 우리 기준으로 고친다.
     presets: [
       { name: '전선관', diameter: 40 },
@@ -68,49 +68,49 @@ export const content: SiteContent = {
   services: [
     {
       title: '코어 천공',
-      body: '다이아몬드 날이 달린 원통으로 콘크리트를 돌려 깎아 냅니다. 두드리지 않아서 가장자리가 깨지지 않고 원이 반듯하게 나옵니다.',
+      body: '콘크리트에 원형 구멍을 뚫습니다. 구멍 지름과 벽 두께에 맞춰 다이아몬드 코어 비트를 사용합니다.',
       image: photo('craft-core'),
       shape: 'round',
       diameter: 150,
     },
     {
       title: '배관 구멍',
-      body: '에어컨, 하수관, 환기 덕트가 지나갈 구멍을 배관 굵기에 맞춰 뚫습니다. 여러 개를 한 줄로 맞춰 뚫을 때는 먼저 먹줄을 놓습니다.',
+      body: '에어컨 배관이나 하수관, 환기 덕트가 지날 구멍을 뚫습니다. 배관 굵기와 보온재 두께를 고려해 지름을 정합니다.',
       image: photo('craft-pipe'),
       shape: 'pipes',
       diameter: 130,
     },
     {
       title: '벽체 절단',
-      body: '벽에 레일을 붙이고 날을 태워 곧게 자릅니다. 자른 벽은 나를 수 있는 크기로 나눠서 내립니다.',
+      body: '벽에 고정한 레일을 따라 절단기를 움직여 곧게 자릅니다. 잘라 낸 콘크리트는 운반할 수 있는 크기로 나눠 내립니다.',
       image: photo('craft-wall'),
       shape: 'wall',
       diameter: null,
     },
     {
       title: '문·창 개구부',
-      body: '문이나 창을 낼 자리를 네모나게 잘라 냅니다. 창틀과 문틀 치수를 알려 주시면 거기에 맞춰 선을 긋습니다.',
+      body: '문틀이나 창틀 치수에 맞춰 벽을 잘라 냅니다. 문의할 때는 개구부의 가로와 세로 길이를 알려 주세요.',
       image: photo('craft-door'),
       shape: 'door',
       diameter: null,
     },
     {
       title: '바닥 절단',
-      body: '배수로나 배관이 지나갈 길을 바닥에 곧게 냅니다. 물을 뿌리며 잘라서 먼지가 덜 날립니다.',
+      body: '배수로나 배관을 놓을 폭과 길이에 맞춰 바닥을 자릅니다. 작업 중에는 물을 뿌려 먼지를 줄입니다.',
       image: photo('craft-floor'),
       shape: 'floor',
       diameter: null,
     },
   ],
   check: {
-    title: '뚫기 전에 먼저 확인해요',
-    body: '내력벽과 철근은 미리 확인이 필요해요. 도면이 있으면 함께 보내 주세요. 확인이 끝나지 않은 자리는 뚫지 않아요.',
-    items: ['건물을 받치는 벽인지', '철근과 전선이 지나는 자리', '벽 뒤쪽에 무엇이 있는지', '물과 전기를 쓸 수 있는지'],
+    title: '시공 전 확인 사항',
+    body: '시공 전에 내력벽 여부와 철근 위치를 확인합니다. 확인을 마치기 전에는 구멍을 뚫지 않습니다. 도면이 있으면 문의할 때 함께 첨부해 주세요.',
+    items: ['내력벽 여부', '철근과 전선 위치', '벽 반대편의 배관과 설비', '현장 급수·전기 사용 가능 여부'],
     image: photo('work-cores'),
   },
   contact: {
-    title: '전화로 물어보셔도 돼요',
-    body: '지름을 몰라도 괜찮아요. 무엇이 지나갈 구멍인지만 알려 주세요.',
+    title: '전화 견적 상담',
+    body: '치수를 모르면 현장 위치와 작업 용도만 알려 주세요.',
   },
 }
 
@@ -118,7 +118,7 @@ export const content: SiteContent = {
 export const works: (WorkInput & { id: string })[] = [
   {
     id: 'pipes',
-    title: '지하 기계실 배관 구멍 네 개',
+    title: '지하 기계실 배관 구멍 4개',
     area: '서울 성동구',
     space: '건물 지하',
     kind: '배관 구멍',
@@ -126,13 +126,13 @@ export const works: (WorkInput & { id: string })[] = [
     cut: '',
     days: 1,
     summary:
-      '새 배관이 옆방으로 넘어갈 자리입니다. 네 구멍의 높이가 어긋나지 않게 먹줄을 먼저 놓고 한 줄로 뚫었습니다. 물은 받아 내서 바닥에 고이지 않게 했습니다.',
+      '기계실과 옆방 사이에 배관 4개가 지나는 구간입니다. 먹줄로 높이를 표시해 구멍을 한 줄로 맞추고, 천공할 때 나오는 물은 바닥에 고이지 않도록 받습니다.',
     photos: stages('pipes'),
     published: true,
   },
   {
     id: 'door',
-    title: '두 매장을 잇는 문 자리',
+    title: '두 매장 사이 출입문 개구부',
     area: '경기 고양시',
     space: '상가',
     kind: '문·창 개구부',
@@ -140,7 +140,7 @@ export const works: (WorkInput & { id: string })[] = [
     cut: '가로 100cm, 세로 210cm',
     days: 2,
     summary:
-      '나란히 붙은 두 칸을 오갈 수 있게 벽을 잘랐습니다. 건물 도면으로 받치는 벽이 아닌 것을 관리사무소와 확인한 뒤 시작했고, 자른 벽은 네 조각으로 나눠 내렸습니다.',
+      '두 매장을 연결하는 출입문 자리입니다. 절단 전 관리사무소와 건물 도면을 보고 내력벽 여부를 확인합니다. 운반을 위해 절단부를 네 조각으로 나눕니다.',
     photos: stages('door'),
     published: true,
   },
@@ -154,13 +154,13 @@ export const works: (WorkInput & { id: string })[] = [
     cut: '',
     days: 1,
     summary:
-      '에어컨을 새로 다는 방입니다. 배관이 바깥으로 살짝 기울게 뚫어 빗물이 들지 않게 했고, 바닥과 벽지는 비닐로 덮어 두었습니다.',
+      '안방에서 실외기로 이어지는 배관 자리입니다. 빗물 유입을 줄이기 위해 바깥쪽으로 약간 기울여 뚫고, 바닥과 벽지는 비닐로 보호합니다.',
     photos: stages('aircon'),
     published: true,
   },
   {
     id: 'floor',
-    title: '가게 바닥 배수로 내기',
+    title: '상가 주방 바닥 배수로',
     area: '인천 미추홀구',
     space: '상가 1층',
     kind: '바닥 절단',
@@ -168,7 +168,7 @@ export const works: (WorkInput & { id: string })[] = [
     cut: '폭 30cm, 길이 6m',
     days: 1,
     summary:
-      '주방이 들어올 자리에 배수관이 지나갈 길을 냈습니다. 양쪽을 먼저 곧게 자르고 가운데를 들어내서 나머지 바닥에 금이 가지 않게 했습니다.',
+      '주방 바닥에 배수관을 묻을 자리입니다. 배수로 양쪽을 길이 방향으로 먼저 절단한 뒤 가운데 콘크리트를 걷어 냅니다.',
     photos: stages('floor'),
     published: true,
   },
@@ -182,13 +182,13 @@ export const works: (WorkInput & { id: string })[] = [
     cut: '',
     days: 1,
     summary:
-      '타일을 붙인 벽이라 표면부터 천천히 깎았습니다. 타일이 깨지지 않게 테이프를 대고, 조리대에는 물막이를 둘렀습니다.',
+      '주방 후드 덕트가 타일 벽을 통과하는 자리입니다. 타일에 테이프를 붙이고 조리대에 물막이를 설치한 뒤 표면부터 천천히 뚫습니다.',
     photos: stages('hood'),
     published: true,
   },
   {
     id: 'window',
-    title: '작업실 벽에 낸 가로 창',
+    title: '작업실 가로창 개구부',
     area: '경기 파주시',
     space: '작업실',
     kind: '문·창 개구부',
@@ -196,7 +196,7 @@ export const works: (WorkInput & { id: string })[] = [
     cut: '가로 180cm, 세로 90cm',
     days: 2,
     summary:
-      '어두운 벽에 창을 낼 자리를 잘랐습니다. 창틀 치수를 먼저 받아 사방으로 여유를 두고 선을 그었고, 모서리는 둥근 구멍을 먼저 뚫어 금이 번지지 않게 했습니다.',
+      '창틀을 설치할 여유 공간까지 고려해 절단선을 표시합니다. 모서리에 먼저 구멍을 뚫고 절단선을 따라 벽을 자릅니다.',
     photos: stages('window'),
     published: true,
   },

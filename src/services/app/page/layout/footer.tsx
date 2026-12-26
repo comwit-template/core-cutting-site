@@ -2,7 +2,6 @@
 
 import { usePathname } from 'next/navigation'
 import { ArrowUpIcon } from '@comwit/ui/icons'
-import { sampleSite } from '@/lib/site-mode'
 import { Brand, useContent } from '@/services/app/_components'
 import styles from '@/services/app/_components/site.module.css'
 
@@ -32,9 +31,6 @@ export function Footer() {
           <span>{company.address}</span>
           {company.email ? <a href={`mailto:${company.email}`}>{company.email}</a> : null}
         </address>
-        {sampleSite ? (
-          <p>업체 정보와 현장 기록은 견본이고, 사진과 그림은 AI로 만들었어요.</p>
-        ) : null}
       </div>
     </footer>
   )
